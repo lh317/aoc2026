@@ -81,16 +81,15 @@ fn main() -> eyre::Result<()> {
         (*step, d)
     });
     println!("{dist}");
-    let rs = steps.iter().filter(|s| **s == Rainbow::Red).count();
-    let os = steps.iter().filter(|s| **s == Rainbow::Orange).count();
-    let ys = steps.iter().filter(|s| **s == Rainbow::Yellow).count();
-    let gs = steps.iter().filter(|s| **s == Rainbow::Green).count();
-    let bs = steps.iter().filter(|s| **s == Rainbow::Blue).count();
-    let vs = steps.iter().filter(|s| **s == Rainbow::Violet).count();
-    println!("{rs} {os} {ys} {gs} {bs} {vs}");
-    let sixes = 6 * (rs + os.saturating_sub(1) + ys.saturating_sub(1) + gs.saturating_sub(1) + bs.saturating_sub(1) + vs.saturating_sub(1));
-    // CHEAT
-    let d = 5 + 4 + 5 + 5 + sixes;
-    println!("{d}");
+    let mut zeros = 0;
+    zeros += steps.iter().find(|s| **s == Rainbow::Red).is_none() as usize;
+    zeros += steps.iter().find(|s| **s == Rainbow::Orange).is_none() as usize;
+    zeros += steps.iter().find(|s| **s == Rainbow::Yellow).is_none() as usize;
+    zeros += steps.iter().find(|s| **s == Rainbow::Green).is_none() as usize;
+    zeros += steps.iter().find(|s| **s == Rainbow::Blue).is_none() as usize;
+    zeros += steps.iter().find(|s| **s == Rainbow::Violet).is_none() as usize;
+    // println!("{zeros}");
+    let total = 6 * steps.len() - (6 - zeros);
+    println!("{total}");
     Ok(())
 }
