@@ -1,5 +1,4 @@
 use eyre::eyre;
-use itertools::Itertools;
 use ndarray::{s, Array2, ArrayRef2};
 
 #[derive(Debug, Default, Clone, Copy, PartialEq, Eq, PartialOrd, Ord)]
@@ -75,7 +74,6 @@ fn count_squares(map: &ArrayRef2<Tile>) -> usize {
     }).sum()
 }
 
-
 fn count_rotated_squares(map: &ArrayRef2<Tile>) -> usize {
     let rows = map.nrows();
     let cols = map.ncols();
@@ -85,8 +83,21 @@ fn count_rotated_squares(map: &ArrayRef2<Tile>) -> usize {
                 if *value == Tile::Tree {
                     let x1 = x + dx + 1;
                     let y1 = y + dy;
-                    let down =
-                    todo!()
+                    let down_y = y + dx + 1;
+                    let down_x = x.checked_sub(dy);
+                    let cross_y = y1 + dx + 1;
+                    let cross_x = x1.checked_sub(dy);
+                    let down = down_x.and_then(|x| if down_y < cols && map[(down_y, x)] == Tile::Tree {
+                        Some(())
+                    } else {
+                        None
+                    });
+                    let cross = cross_x.and_then(|x| if cross_y < cols && map[(cross_y, x)] == Tile::Tree {
+                        Some(())
+                    } else {
+                        None
+                    });
+                    down.and(cross).and(Some(1))
                 } else {
                     None
                 }
@@ -105,5 +116,7 @@ fn main() -> eyre::Result<()> {
     let map = parse_file(&body)?;
     let squares = count_squares(&map);
     println!("{squares}");
+    let rotated = count_rotated_squares(&map);
+    println!("{rotated}");
     Ok(())
 }

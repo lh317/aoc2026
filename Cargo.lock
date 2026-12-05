@@ -38,9 +38,7 @@ name = "forest"
 version = "0.1.0"
 dependencies = [
  "eyre",
- "itertools",
  "ndarray",
- "nom",
 ]
 
 [[package]]
