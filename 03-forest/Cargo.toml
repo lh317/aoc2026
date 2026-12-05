@@ -1,0 +1,10 @@
+[package]
+name = "forest"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+eyre = "0.6.14"
+itertools = "0.15.0"
+ndarray = "0.17.2"
+nom = "8.0.0"
