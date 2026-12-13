@@ -129,8 +129,8 @@ fn solve(location: &str, instructions: &InstructionMap<'_>) -> Option<Point2D>
                 Instruction::Between(first, second) => {
                     let (first_x, first_y) = vars.get(*first)?;
                     let (second_x, second_y) = vars.get(*second)?;
-                    solver.assert((x * Real::from_real(2, 1)).eq(first_x + second_x));
-                    solver.assert((y * Real::from_real(2, 1)).eq(first_y + second_y));
+                    solver.assert((x * Real::from_rational(2, 1)).eq(first_x + second_x));
+                    solver.assert((y * Real::from_rational(2, 1)).eq(first_y + second_y));
                     //println!("{name} = {first} + ({second} - {first}) / 2");
                 },
                 Instruction::Reference(_) => (),
@@ -139,13 +139,12 @@ fn solve(location: &str, instructions: &InstructionMap<'_>) -> Option<Point2D>
     }
     println!("{}", solver.get_assertions().len());
     let (x, y) = vars.get(location)?;
-    for (x,y) in solver.into_solutions((x, y), false) {
+    solver.into_solutions((x, y), false).next().map(|(x , y)| {
         let x = x.approx_f64();
         let y = y.approx_f64();
         println!("{x:?}, {y:?}");
-        return Some(Point2D(x as i32, y as i32));
-    }
-    None
+        Some(Point2D(x as i32, y as i32))
+    })?
 }
 
 fn main() -> eyre::Result<()> {
